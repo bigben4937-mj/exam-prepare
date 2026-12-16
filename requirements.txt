@@ -1,0 +1,16 @@
+# exam-prepare 的第三方依赖。
+
+随包情况：vendor/ 已含纯 Python 部分（免安装，脚本自动回退）；wheels/ 含 Windows x64 · Python 3.14 的全部包。
+doctor --fix 用 wheels/ 离线安装；其他平台或 Python 版本在这里联网安装：pip install -r requirements.txt
+
+# --- 必需 ---
+python-docx==1.2.0        # 生成与批改 Word（三个子技能都用）；批注 API 需 >=1.2.0
+lxml==6.2.1               # python-docx 的依赖；也是 LaTeX→OMML 的 XSLT 引擎
+openpyxl==3.1.5           # 考点清单.xlsx
+
+# --- 数理卷的可编辑公式 ---
+latex2mathml==3.81.1      # LaTeX → MathML（再由 Office 的 MML2OMML.XSL 或 pandoc 转成 Word 公式）
+
+# --- 可选：缺失时自动降级 ---
+pywin32==312 ; sys_platform == "win32"   # docx→PDF 走 Word COM；没有时走 PowerShell COM，再没有走 LibreOffice
+pillow==13.0.0                          # 思维导图 PNG；没有时走 PowerShell / Quick Look，最后退到 SVG

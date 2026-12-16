@@ -1,0 +1,20 @@
+# Python 运行缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# 运行产物与临时目录（仅仓库根目录，不误伤 checks/fixtures/courseware/）
+/courseware/
+/exam_work/
+/试卷_*/
+/批改_*/
+*.log
+
+# 打包发行档
+dist/
+*.zip
+
+# 系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini

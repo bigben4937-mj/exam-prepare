@@ -1,0 +1,12 @@
+{
+  "deck": {"pages": 9},
+  "skeleton": {"decks": 1, "sections": 1, "points": 6, "draft": 6},
+  "blueprint": {"total_marks": 20, "questions": 5, "plan_ok": true, "final_ok": true, "space_ok": true},
+  "export": {"errors": 0, "main_pairs": 7, "untouched": 1},
+  "xlsx": {"rows": 4, "total": 20},
+  "extract": {"questions_at_least": 5},
+  "marking": {"annotated": 5, "warnings": 0, "comments": 3},
+  "stats": {"papers": 1, "total_score": 13, "kp_rows": 4, "untouched": 1,
+            "rate": {"K01": 0.84, "K02": 0.3, "K03": 1.0, "K04": 0.0},
+            "weak": ["K04", "K02"]}
+}

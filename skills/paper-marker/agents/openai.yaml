@@ -1,0 +1,4 @@
+interface:
+  display_name: "试卷自动批改"
+  short_description: "按标准答案与采分点批改试卷，红色标注错误并结合考点清单给出学习建议"
+  default_prompt: "使用 $paper-marker，按附件标准答案批改这份试卷，红色标注错误并给出针对性学习建议。"

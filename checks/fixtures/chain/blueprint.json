@@ -1,0 +1,93 @@
+{
+  "total_marks": 20,
+  "duration_minutes": 30,
+  "allowed_topics": ["数制与编码", "计算机系统"],
+  "requirements": {
+    "types": {
+      "单项选择题": {"count": 2, "each_marks": 3, "marks": 6},
+      "填空题": {"count": 1, "marks": 4},
+      "解答题": {"count": 2, "each_marks": 5, "marks": 10}
+    }
+  },
+  "targets": {
+    "topics": {"数制与编码": 11, "计算机系统": 9},
+    "difficulty": {"易": 6, "中": 14}
+  },
+  "meta": {
+    "course": "计算机基础",
+    "paper_title": "计算机基础 示例检测卷",
+    "answer_title": "计算机基础 示例检测卷 · 参考答案与评分标准",
+    "info_line": "满分 20 分　时间 30 分钟　姓名________　学号________",
+    "note_line": "答案写在试卷上。",
+    "source": "自检夹具：题目内容对应 9 页合成课件（kp.json 的 D1）"
+  },
+  "questions": [
+    {
+      "id": "1", "type": "单项选择题", "marks": 3, "estimated_minutes": 1,
+      "stem": "二进制数 $1011.01_{(2)}$ 对应的十进制值是（　）。",
+      "options": ["$11.25$", "$11.5$", "$10.25$", "$11.125$"],
+      "columns": 2,
+      "answer": "D",
+      "solution": "整数部分 1011 = 11；小数部分 0.01 = 2 的 -2 次方 = 0.25，合计 11.125。（课件 p5）",
+      "units": [
+        {"id": "1", "marks": 3, "difficulty": "易", "topic_scores": {"数制与编码": 3}, "kp_scores": {"K01": 3},
+         "rubric": [{"criterion": "选出 D（11.125）", "marks": 3}]}
+      ],
+      "answer_spaces": []
+    },
+    {
+      "id": "2", "type": "单项选择题", "marks": 3, "estimated_minutes": 1,
+      "stem": "把二进制数 1010 1101 写成十六进制数，正确的是（　）。",
+      "options": ["AD", "A3", "8D", "2D"],
+      "columns": 2,
+      "answer": "A",
+      "solution": "从右往左每 4 位一组：1010 → A，1101 → D，所以是 AD。（课件 p6）",
+      "units": [
+        {"id": "2", "marks": 3, "difficulty": "易", "topic_scores": {"数制与编码": 3}, "kp_scores": {"K02": 3},
+         "rubric": [{"criterion": "选出 A（AD）", "marks": 3}]}
+      ],
+      "answer_spaces": []
+    },
+    {
+      "id": "3", "type": "填空题", "marks": 4, "estimated_minutes": 1,
+      "stem": "冯·诺依曼体系结构中，计算机由运算器、控制器、＿＿＿＿、输入设备和输出设备五大部分组成。",
+      "answer": "存储器",
+      "solution": "五大部件：运算器、控制器、存储器、输入设备、输出设备。（课件 p8）",
+      "units": [
+        {"id": "3", "marks": 4, "difficulty": "中", "topic_scores": {"计算机系统": 4}, "kp_scores": {"K03": 2, "K04": 2},
+         "rubric": [{"criterion": "答出冯·诺依曼体系结构（五大部件的框架）", "marks": 2}, {"criterion": "填出存储器", "marks": 2}]}
+      ],
+      "answer_spaces": []
+    },
+    {
+      "id": "4", "type": "解答题", "marks": 5, "estimated_minutes": 6,
+      "stem": "（5 分）把二进制数 $101101.11_{(2)}$ 转换为十六进制数，写出步骤。",
+      "answer": "2D.C",
+      "solution": "以小数点为界分组：整数部分 0010 1101 → 2D，小数部分 1100 → C，所以 101101.11(2) = 2D.C(16)。（课件 p5—p6）",
+      "units": [
+        {"id": "4", "marks": 5, "difficulty": "中", "topic_scores": {"数制与编码": 5}, "kp_scores": {"K02": 3, "K01": 2},
+         "rubric": [{"criterion": "以小数点为界按 4 位正确分组", "marks": 2}, {"criterion": "整数部分 0010 1101 换成 2D", "marks": 2}, {"criterion": "小数部分 1100 换成 C，写出完整结果 2D.C", "marks": 1}]}
+      ],
+      "answer_spaces": [
+        {"id": "4", "mode": "blank", "basis": "分组 1 行、逐组换算 3 行、结论 1 行，另留 1 行改写余量",
+         "width_mm": 170, "estimated_lines": 5, "line_height_mm": 10, "reserve_lines": 1, "allocated_height_mm": 60,
+         "observed": {"height_mm": 60, "width_mm": 170, "writing_lines": 6, "drawing_height_mm": 0}}
+      ]
+    },
+    {
+      "id": "5", "type": "解答题", "marks": 5, "estimated_minutes": 6,
+      "stem": "（5 分）简述冯·诺依曼体系结构的基本思想，并写出它的五大部件。",
+      "answer": "采用二进制表示数据和指令；程序存储、程序控制。五大部件：运算器、控制器、存储器、输入设备、输出设备。",
+      "solution": "基本思想 3 分（二进制、存储程序各 1.5 分左右的等价表述均给分）；五大部件写全 2 分，写出 3—4 个给 1 分。（课件 p8—p9）",
+      "units": [
+        {"id": "5", "marks": 5, "difficulty": "中", "topic_scores": {"计算机系统": 5}, "kp_scores": {"K03": 5}, "kp_aux": ["K04"],
+         "rubric": [{"criterion": "说出采用二进制、存储程序与程序控制的基本思想", "marks": 3}, {"criterion": "五大部件写全", "marks": 2}]}
+      ],
+      "answer_spaces": [
+        {"id": "5", "mode": "lined", "basis": "文字作答约 4 行，另留 1 行余量",
+         "width_mm": 170, "estimated_lines": 4, "line_height_mm": 10, "reserve_lines": 1, "allocated_height_mm": 50,
+         "observed": {"height_mm": 50, "width_mm": 170, "writing_lines": 5, "drawing_height_mm": 0}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "paper_title": "计算机基础 示例检测卷",
+  "student": "示例学生卷",
+  "paper": "示例学生卷.docx",
+  "full_score": 20,
+  "total_score": 13,
+  "questions": [
+    {
+      "no": "1",
+      "anchor": "对应的十进制值是",
+      "type": "objective",
+      "full": 3,
+      "got": 3,
+      "verdict": "correct"
+    },
+    {
+      "no": "2",
+      "anchor": "写成十六进制数",
+      "type": "objective",
+      "full": 3,
+      "got": 0,
+      "verdict": "wrong",
+      "student_text": "学生答案：B",
+      "correction": "正确答案：A（AD）",
+      "comment": "从右往左每 4 位一组：1010 → A，1101 → D。错因：把第二组 1101 误算成 3。考点：二进制与十六进制的转换（K02，课件 p6）",
+      "kp": ["K02"]
+    },
+    {
+      "no": "3",
+      "anchor": "五大部分组成",
+      "type": "objective",
+      "full": 4,
+      "got": 2,
+      "verdict": "partial",
+      "student_text": "学生答案：控制器",
+      "correction": "正确答案：存储器",
+      "comment": "五大部件框架答对得 2 分；空格处填了重复的「控制器」，没有答出存储器，失 2 分。错因：部件名称识记不准。考点：计算机五大部件（K04，课件 p8）",
+      "kp": ["K03", "K04"],
+      "kp_got": {"K03": 2, "K04": 0}
+    },
+    {
+      "no": "4",
+      "anchor": "转换为十六进制数",
+      "type": "subjective",
+      "full": 5,
+      "got": 3,
+      "verdict": "partial",
+      "student_text": "2D.3",
+      "correction": "正确答案：2D.C（小数部分 1100 → C）",
+      "comment": "分组正确得 2 分，整数部分 2D 正确得 2 分；小数部分只取了 11 换成 3，没有按 4 位补零成 1100，本步 1 分未得。错因：小数部分分组时未补零。考点：二进制与十六进制的转换、基数与位权（课件 p5—p6）",
+      "kp": ["K02", "K01"]
+    },
+    {
+      "no": "5",
+      "anchor": "简述冯·诺依曼体系结构",
+      "type": "subjective",
+      "full": 5,
+      "got": 5,
+      "verdict": "correct"
+    }
+  ]
+}

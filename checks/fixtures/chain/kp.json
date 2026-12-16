@@ -1,0 +1,22 @@
+{
+  "schema": "exam-prepare/kp@1",
+  "exam": "计算机基础 示例检测卷",
+  "source": "courseware",
+  "created": "2026-12-11",
+  "note": "自检夹具：一份 9 页合成课件对应的考点台账。格式说明见 references/chain-format.md",
+  "decks": [
+    {"id": "D1", "file": "示例_数制与编码_教学课件.pptx", "path": "", "pages": 9}
+  ],
+  "sections": [
+    {"id": "S1", "name": "数制与编码"},
+    {"id": "S2", "name": "计算机系统"}
+  ],
+  "points": [
+    {"id": "K01", "name": "基数与位权", "section": "S1", "deck": "D1", "pages": [5], "topic": "一、数制与编码", "level": "高频", "evidence": "学习目标页（p3）列为掌握；小结页再次强调", "status": "confirmed"},
+    {"id": "K02", "name": "二进制与十六进制的转换", "section": "S1", "deck": "D1", "pages": [6], "topic": "一、数制与编码", "level": "重点", "evidence": "学习目标页列为掌握，例题页（p6）给出两例", "status": "confirmed"},
+    {"id": "K03", "name": "冯·诺依曼体系结构", "section": "S2", "deck": "D1", "pages": [8], "topic": "二、计算机系统", "level": "高频", "evidence": "学习目标页标为重点", "status": "confirmed"},
+    {"id": "K04", "name": "计算机五大部件", "section": "S2", "deck": "D1", "pages": [8, 9], "topic": "二、计算机系统", "level": "重点", "evidence": "p8 正文与 p9 小结各出现一次", "status": "confirmed"},
+    {"id": "K05", "name": "程序存储与程序控制原理", "section": "S2", "deck": "D1", "pages": [8], "topic": "二、计算机系统", "level": "常规", "evidence": "仅 p8 提及一次", "status": "confirmed"}
+  ],
+  "excluded": []
+}
