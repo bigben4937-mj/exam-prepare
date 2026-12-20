@@ -3,6 +3,8 @@
 本文只写"五段怎么接起来"。每段的学科规则在对应子技能的 SKILL.md 里，数据格式在 [chain-format.md](chain-format.md)。
 `<skill_dir>` 指本技能目录，`<工作目录>` 指 `init` 建的目录，命令都写成 `python "<skill_dir>/scripts/exam_prepare.py" …`（下文简写为 `exam_prepare.py`）。
 
+> 增量：源不是 PPT（思维导图、公式很多的课件）、附了模板卷、渲染核验与宿主问题的实测做法，集中在 [mindmap-and-template.md](mindmap-and-template.md)，索引见 §9。
+
 ## 0 工作目录总览
 
 ```
@@ -187,3 +189,12 @@ python "<skill_dir>/scripts/exam_prepare.py" deliver marking --work "<工作目�
 - Bash heredoc 会吃反斜杠：含 LaTeX 的脚本、JSON、要点文件一律用文件工具写。`python -I` 会忽略 `PYTHON*` 环境变量，本技能的脚本不需要 `-I`。
 - 渲染时脚本自己起一个 Word 实例并退出，不要同时在该文件上开着 Word。
 - macOS 用 `python3`，路径含空格要加引号；思维导图渲染需要 Pillow 与中文字体（微软雅黑 / 苹黑），`kp weakmap` 找不到带 Pillow 的解释器时只交付文字建议并说明。
+
+## 9 增量：源不是 PPT、有模板卷、渲染核验
+
+以下三种情况在原手册之上有实测做法，全文见 [mindmap-and-template.md](mindmap-and-template.md)：
+
+- **源是思维导图（PNG / markmap HTML），或公式很多、文本提取会丢公式的 PPT**（该文 §1）：导图不跑 `deck`，切块放大读图后照常写 digest；`kp skeleton` 给出的 deck 没有文件名和页数，用补丁的 `decks` 补上。★ 只给导图自己标了"核心 / 主线"的条目，骨架带入的 evidence 要逐条重写。公式多的 PPT 另抽公式文本，并把幻灯片导出成图通读。
+- **用户附了模板卷（往年卷、样卷）**（该文 §2）：结构照模板；把模板卷逐题归到手头的板块上量出分值比例，新卷按同一比例分配；模板考过而源材料没覆盖的考点不保留分值，用同题型的源材料考点顶替，并在 `kp.json` 的 `excluded`、蓝图 `meta` 和交付说明里留痕。
+- **构建 → 渲染 → 核验 → 回填 `observed`**（该文 §3～§4）：蓝图用脚本生成，另写脚本独立验算，构建脚本只管排版；XSL 公式引擎丢空隙、行内公式折行、下划线空位被截断、采分点跨页等版面问题的修法，以及从渲染图量答题区高度的方法。
+- **宿主**（该文 §5～§6）：没装 Word 时 WPS 顶替 COM 渲染，交付说明要写明；每次渲染留下一对带 `/Automation` 的 `wps.exe`，按命令行清理；工作目录被挪走会让 Bash 报 ENOENT。

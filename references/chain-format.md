@@ -92,6 +92,9 @@ JSON 交接物都是 UTF-8；考点摘要（digest）是 UTF-8 的 Markdown。�
 | `merge` | 把一个考点并入另一个（页码合并） |
 | `remove` / `add` | 删除、新增考点（新增的自动编 K 号） |
 | `confirm_all` | 全部设为已确认——**整理完再用**，不要一上来就确认 |
+| `decks` | 改课件记录的 `file`、`path`、`pages`，可带 `note`；`id` 已存在就更新，不存在则新增。源不是 PPT、骨架给的 deck 没有文件名和页数时用，见文末一节 |
+| `excluded` | 整体替换"不考内容"清单：`[{"topic": "…", "reason": "…"}]` |
+| `source` / `note` | 改台账顶层的 `source` 与备注；考点自己的 `note` 用 `set` |
 
 ## ★ blueprint.json — 在 exam-paper-word-edit 原结构上加考点口径（B 段）
 
@@ -178,3 +181,18 @@ JSON 交接物都是 UTF-8；考点摘要（digest）是 UTF-8 的 Markdown。�
 ## next_focus.json — 下一轮命题重点（`kp next` 生成）
 
 每个考点一条：得分率、状态、`advice`（加强 / 巩固 / 保持 的方向性建议）、所属课件页；另有本轮未考考点清单。下一轮写蓝图时读它来分配分值。
+
+## 增量：源不是 PPT 时的 digest 与 decks
+
+思维导图（PNG / markmap HTML）、PDF 讲义这类材料没有可提取的课件文件，digest 与台账这样写（做法见 [mindmap-and-template.md](mindmap-and-template.md) §1）：
+
+- digest 首行的页数说明写明来源与页码口径，例如 `原课件 95 页 · 依据思维导图（第一章计算机系统概述-思维导图.png）整理，页码为导图上标注的原课件页码`；`[pN]` 只抄材料上真实标注的原课件页码，没标的条目不带。
+- `kp skeleton` 找不到同名课件文件，deck 生成 `{"id": "D1", "file": "<digest 名>", "path": "", "pages": null}`，并提示"未知总页数"。用补丁的 `decks` 补上：
+
+  ```json
+  "decks": [{"id": "D1", "file": "第三章 信息与计算机.mindmap.png",
+             "path": "D:/课件/第三章 信息与计算机.mindmap.png", "pages": 130,
+             "note": "思维导图（导图页脚标注的原课件页数；页码为导图上标注的原课件页码）"}]
+  ```
+
+  `pages` 填材料上标注的原课件总页数，只用于校验考点页码不越界；`file` 写真实文件名，`kp show`、考点清单、失分聚合、薄弱导图里显示的课件名就是它（不带扩展名）。
