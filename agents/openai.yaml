@@ -1,4 +1,4 @@
 interface:
   display_name: "考试全流程"
-  short_description: "课件提炼考点、按考点出卷、批改学生卷并给出督学建议，五段用同一份考点台账衔接"
-  default_prompt: "使用 $exam-prepare，根据我提供的课件出一份试卷，考完后批改并给出针对性的督学建议。"
+  short_description: "从课件提炼考点，编制基础卷和提高卷，按卷批改并给出督学建议"
+  default_prompt: "使用 $exam-prepare，按这些课件组一份基础卷和一份提高卷，各附解答、评分标准和考点清单。"

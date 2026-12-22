@@ -122,6 +122,9 @@ def deliver(work, kind, source=None):
 
 
 def cmd_deliver(work, kind, source):
+    if kind == 'paper' and os.path.isfile(chain_path(work)) and read_json(chain_path(work)).get('paper_mode') == 'pair':
+        import ep_pair
+        return ep_pair.command('deliver', work, source)
     target, copied, notes = deliver(work, kind, source)
     if not target:
         for note in notes:
@@ -237,6 +240,19 @@ def check_a(work, chain):
 
 
 def check_b(work, chain):
+    if chain.get('paper_mode') == 'pair':
+        import ep_pair
+        from pathlib import Path
+        root = Path(work)
+        try:
+            papers = ep_pair.check(root, read_json(root / 'kp.json'), verbose=False)
+            for form, paper in zip(ep_pair.FORMS, papers):
+                ep_pair.products(root, form, paper)
+        except FileNotFoundError as error:
+            return _row('B', 'doing', '双卷待完成', [str(error)], '分别完成两份蓝图、构建与核验，再运行 pair deliver')
+        except ep_pair.CHECK_ERRORS as error:
+            return _row('B', 'issue', '双卷检查未通过', [str(error)], '修正对应卷后重新核验')
+        return _row('B', 'done', '基础卷与提高卷均已生成，通过分值、考点及卷别核对')
     bp = os.path.join(work, 'blueprint.json')
     if not os.path.isfile(bp):
         if chain.get('entry', 'full') == 'marking':

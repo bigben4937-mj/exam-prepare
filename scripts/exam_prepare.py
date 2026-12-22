@@ -29,6 +29,7 @@ from ep_core import JSON_NOTES, VERSION, utf8_stdio  # noqa: E402
 import ep_chain  # noqa: E402
 import ep_doctor  # noqa: E402
 import ep_kp  # noqa: E402
+import ep_pair  # noqa: E402
 
 
 def build_parser():
@@ -60,6 +61,11 @@ def build_parser():
     v.add_argument('kind', choices=('paper', 'marking'))
     v.add_argument('--work', required=True)
     v.add_argument('--source', default='')
+
+    pair = sub.add_parser('pair', help='组基础卷与提高卷，共用台账、分卷校验和交付')
+    pair.add_argument('action', choices=('prepare', 'check', 'build', 'deliver'))
+    pair.add_argument('--work', required=True, help='含共享 kp.json 的工作目录')
+    pair.add_argument('--source', help='双卷成品的交付位置（默认沿用 init 的源文件夹）')
 
     k = sub.add_parser('kp', help='考点台账与阶段间交接')
     ksub = k.add_subparsers(dest='kcmd', required=True)
@@ -106,6 +112,8 @@ def dispatch(args):
         return ep_chain.cmd_deliver(args.work, args.kind, args.source)
     if args.cmd == 'deck':
         return ep_chain.cmd_deck(args.work, args.deck)
+    if args.cmd == 'pair':
+        return ep_pair.command(args.action, args.work, args.source)
     work = os.path.abspath(args.work)
     if args.kcmd == 'skeleton':
         return ep_kp.cmd_skeleton(work, args.digest, args.force, args.exam) or 0

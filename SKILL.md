@@ -1,12 +1,12 @@
 ---
 name: exam-prepare
-description: 考试全流程技能，一条链路打通五段——从课件提炼考点 → 按考点命制试卷（试题卷、答案卷、考点清单）→ 批改学生卷（红色标注与批改报告）→ 督学建议（薄弱考点指回课件页）。各段用同一份考点台账（K 号）衔接，可只跑其中任意一段。内含三个子技能 powerfocus_example、exam-paper-word-edit、paper-marker 及全部随包依赖。用户提到课件出卷、组卷命题、提炼考点、试卷批改、失分分析、学习建议、督学、复习导图、按薄弱点再出卷等时使用。
+description: 考试全流程技能，一条链路打通五段——从课件提炼考点 → 按考点命制基础卷和提高卷（支持单卷，各附答案与考点清单）→ 批改学生卷（红色标注与批改报告）→ 督学建议（薄弱考点指回课件页）。各段用同一份考点台账（K 号）衔接，可只跑其中任意一段。内含三个子技能 powerfocus_example、exam-paper-word-edit、paper-marker 及全部随包依赖。用户提到课件出卷、组卷命题、提炼考点、试卷批改、失分分析、学习建议、督学、复习导图、按薄弱点再出卷等时使用。
 license: MIT
 metadata:
-  version: 1.1.0
+  version: 1.2.0
   agents: [workbuddy, codebuddy, qwen-code, tongyi, trae, coze, doubao, zhipu-glm, kimi, deepseek, minimax, hunyuan, claude-code, openai-codex]
   invocation: 自然语言描述需求即可；支持 $技能名 / @技能名 的平台直接点名
-compatibility: "Python 3.8+（Windows 用 python 或 py -3；Linux / macOS 及云端沙箱用 python3）。纯 Python 依赖随包自带（vendor/），无需安装；lxml 等二进制依赖缺失时运行 doctor --fix，用随包 wheels/ 离线安装（Windows x64 · Python 3.14）；其他平台或 Python 版本按 requirements.txt 联网安装，PyPI 不可达时换国内镜像源。页面渲染核验需要 Word（Windows）或 LibreOffice；可编辑公式需要 MS Office 或 pandoc；知识导图需要 Pillow 与中文字体（Windows 微软雅黑 / macOS 苹黑）；缺少时降级并在交付时如实说明。"
+  compatibility: "Python 3.8+（Windows 用 python 或 py -3；Linux / macOS 及云端沙箱用 python3）。纯 Python 依赖随包自带（vendor/），无需安装；lxml 等二进制依赖缺失时运行 doctor --fix，用随包 wheels/ 离线安装（Windows x64 · Python 3.14）；其他平台或 Python 版本按 requirements.txt 联网安装，PyPI 不可达时换国内镜像源。页面渲染核验需要 Word（Windows）或 LibreOffice；可编辑公式需要 MS Office 或 pandoc；知识导图需要 Pillow 与中文字体（Windows 微软雅黑 / macOS 苹黑）；缺少时降级并在交付时如实说明。"
 ---
 
 # exam-prepare：课件 → 考点 → 试卷 → 阅卷 → 督学建议
@@ -90,6 +90,8 @@ python "<skill_dir>/scripts/exam_prepare.py" init --work "<工作目录>" --name
 每做完一段运行 `python "<skill_dir>/scripts/exam_prepare.py" status --work "<工作目录>"`：它逐段核对交接物，印出哪段完成、哪段有问题，以及下一步。
 
 ## 五段流程
+
+**组卷先定卷数。** 用户要求双卷、一易一难，或只说“组卷”而未限定卷数时，共用 A 段台账，按[基础卷与提高卷](references/paired-papers.md)分别命题、验算和交付。明确只要一份、只改现有卷或指定同难度平行卷时，按指定卷数与难度走常规 B 段。下文单卷流程中的“两卷 docx”指同一次考试的试题和答案。
 
 详细命令见 [references/pipeline.md](references/pipeline.md)，数据格式见 [references/chain-format.md](references/chain-format.md)。子技能文档里的 `scripts/…`、`references/…` 都相对该子技能自己的目录。
 

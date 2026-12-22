@@ -8,7 +8,7 @@ import sys
 
 sys.dont_write_bytecode = True  # 不在技能目录里留 __pycache__
 
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, 'scripts')
 VENDOR = os.path.join(ROOT, 'vendor')

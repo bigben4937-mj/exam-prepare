@@ -68,6 +68,8 @@ python "<skill_dir>/scripts/exam_prepare.py" status --work "<工作目录>"
 
 ## 2 B 段：考点 → 试卷
 
+组基础卷与提高卷时，转到[双卷工作流](paired-papers.md)。以下蓝图字段、渲染和考点核对方法对每一卷分别适用。
+
 按 `skills/exam-paper-word-edit/SKILL.md` 的 1—6 节做（归整输入、分配分值、逐题方案、出题与采分点、生成 Word、验证交付）。下面只写链路上新增的部分。
 
 **蓝图里加考点口径。** 在原有结构上每个评分单位（`units[]`）多两个字段：

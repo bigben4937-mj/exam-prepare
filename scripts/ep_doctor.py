@@ -20,7 +20,7 @@ import time
 
 import ep_chain
 import ep_kp
-from ep_core import FIXTURES, SCRIPTS, VENDOR, VERSION, WHEELS, pillow_python, read_json, run, sub_script, use_vendor, write_json
+from ep_core import FIXTURES, ROOT, SCRIPTS, VENDOR, VERSION, WHEELS, pillow_python, read_json, run, sub_script, use_vendor, write_json
 
 DECK_NAME = '示例_数制与编码_教学课件.pptx'
 STEM = '示例_数制与编码_教学课件'
@@ -457,6 +457,9 @@ def run_doctor(quick=False, do_fix=False):
         first, courseware = smoke_read_stage(tmp, quick)
         checks += first
         checks += smoke_paper(tmp)
+        rc, out, err = run([sys.executable, '-B', os.path.join(ROOT, 'checks', 'check_pair.py')])
+        checks.append(check('B', '基础卷与提高卷试组及交付', 'ok' if rc == 0 else 'fail',
+                            '两份独立题解与清单，重复题和缺卷能检出' if rc == 0 else (err or out)[-300:]))
         checks += smoke_marker(tmp, quick)
         checks += smoke_chain(tmp, quick, courseware)
     finally:
